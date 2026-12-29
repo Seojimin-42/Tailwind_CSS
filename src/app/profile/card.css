@@ -1,0 +1,30 @@
+.profile-card {
+  width: 320px;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background-color: white;
+  box-shadow: 0 4px 6px rgb(0 0 0 / 0.1);
+}
+
+.profile-body {
+  padding: 24px;
+}
+
+.profile-name {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.profile-job {
+  margin-top: 4px;
+  color: #6b7280;
+}
+
+.profile-button {
+  margin-top: 16px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background-color: #2563eb;
+  color: white;
+}
