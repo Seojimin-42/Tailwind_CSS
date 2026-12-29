@@ -22,7 +22,7 @@ function Badge({
   children: string;
 }) {
   return (
-    <span className={`rounded-full ${color} px-3 py-1 text-white`}>
+    <span className={`rounded-full ${badgeColor[color]} px-3 py-1 text-white`}>
       {children}
     </span>
   );
@@ -32,7 +32,7 @@ export default function FixPage() {
   return (
     <main className="flex h-screen items-center justify-center bg-gray-100">
       <article className="notice-card border border-brand p-6">
-        <Badge color="bg-teal-600">인기</Badge>
+        <Badge color="teal">인기</Badge>
         <h2 className="mt-4 text-lg font-semibold">프로 요금제</h2>
         <p className="text-price mt-2 font-bold text-brand">월 12,000원</p>
         <button
