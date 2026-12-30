@@ -11,7 +11,6 @@
 */
 
 import type { ReactNode } from "react";
-import clsx from "clsx";
 
 // 지정된 다섯 가지 문자열 중 하나만 들어갈 수 있음(잘못된 버튼 종류가 전달되는 것을 방지)
 type ButtonVariant =
@@ -29,11 +28,6 @@ const buttonSizes = {
   lg: "px-6 py-3 text-lg",
 };
 
-type ButtonProps = React.ComponentProps<"button"> & {
-  variant?: keyof typeof buttonVariants;
-  size?: keyof typeof buttonSizes;
-};
-
 // Key - Value 값 형태 -> Key : 버튼의 종류 , Value : 해당 버튼에 적용할 Tailwind CSS 클래스
 const buttonStyles = {
   Default: "bg-blue-700 bg-primary text-primary-text hover:opacity-80",
@@ -43,27 +37,11 @@ const buttonStyles = {
   Ghost: "hover:bg-muted",
 };
 
-function Button({
-  variant = "Default",
-  size = "md",
-  type = "button",
-  disabled = false,
-  children,
-  className,
-  ...props
-}: ButtonProps) {
+function Button({ variant, children }: ButtonProps) {
   return (
     <button
-      {...props}
-      type={type}
-      disabled={disabled}
-      className={clsx(
-        "rounded-md",
-        buttonSizes[size],
-        buttonVariants[variant],
-        disabled && "cursor-not-allowed opacity-40",
-        className,
-      )}
+      type="button"
+      className={`rounded-md px-4 py-2 ${buttonStyles[variant]}`}
     >
       {children}
     </button>
@@ -73,18 +51,10 @@ function Button({
 export default function ButtonPage() {
   return (
     <main className="flex h-screen items-center justify-center gap-3">
-      <Button variant="Default" size="sm">
-        Default
-      </Button>
-      <Button variant="Secondary" size="md">
-        Secondary
-      </Button>
-      <Button variant="Destructive" size="lg">
-        Destructive
-      </Button>
-      <Button variant="Outline" disabled>
-        Outline
-      </Button>
+      <Button variant="Default">Default</Button>
+      <Button variant="Secondary">Secondary</Button>
+      <Button variant="Destructive">Destructive</Button>
+      <Button variant="Outline">Outline</Button>
       <Button variant="Ghost">Ghost</Button>
     </main>
   );

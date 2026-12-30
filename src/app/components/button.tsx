@@ -1,4 +1,4 @@
-import clsx from "clsx";
+import { cn } from "@/lib/cn";
 
 const buttonVariants = {
   primary: "bg-primary text-on-primary hover:opacity-40",
@@ -28,10 +28,11 @@ const Button = ({
 }: ButtonProps) => {
   return (
     <button
-      className={clsx(
+      className={cn(
         "rounded-md",
         buttonSizes[size],
         buttonVariants[variant],
+        size == "md" && variant == "destructive" ? "shadow-lg" : "",
         disabled && "cursor-not-allowed opacity-40",
         className,
       )}
@@ -40,24 +41,4 @@ const Button = ({
   );
 };
 
-export default function ButtonPage() {
-  return (
-    <main className="flex h-screen items-center justify-center gap-3">
-      <Button type="button" size="sm">
-        Default
-      </Button>
-      <Button type="button" variant="secondary">
-        Secondary
-      </Button>
-      <Button type="button" variant="destructive">
-        Destructive
-      </Button>
-      <Button type="button" variant="outline">
-        Outline
-      </Button>
-      <Button type="button" variant="ghost">
-        Ghost
-      </Button>
-    </main>
-  );
-}
+export default Button;
