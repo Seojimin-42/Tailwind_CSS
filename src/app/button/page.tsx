@@ -10,42 +10,51 @@
   - Default, Secondary, Destructive는 마우스를 올리면 조금 투명해짐
 */
 
+import type { ReactNode } from "react";
+
+// 지정된 다섯 가지 문자열 중 하나만 들어갈 수 있음(잘못된 버튼 종류가 전달되는 것을 방지)
+type ButtonVariant =
+  "Default" | "Secondary" | "Destructive" | "Outline" | "Ghost";
+
+interface ButtonProps {
+  variant: ButtonVariant;
+  children: ReactNode;
+}
+
+// Key - Value 값 형태 -> Key : 버튼의 종류 , Value : 해당 버튼에 적용할 Tailwind CSS 클래스
+const buttonStyles = {
+  Default: "bg-blue-700 bg-primary text-primary-text hover:opacity-80",
+  Secondary: "bg-gray-100 text-secondary text-secondary-text hover:opacity-80",
+  Destructive: "bg-destructive text-destructive-text hover:opacity-80",
+  Outline: "border border-border text-primary hover:bg-muted",
+  Ghost: "hover:bg-muted",
+};
+
+function Button({ variant, children }: ButtonProps) {
+  return (
+    <button
+      type="button"
+      className={`rounded-md px-4 py-2 ${buttonStyles[variant]}`}
+    >
+      {children}
+    </button>
+  );
+}
+
 export default function ButtonPage() {
   return (
     <main className="flex h-screen items-center justify-center gap-3">
-      <button
-        type="button"
-        className="rounded-md bg-blue-700 bg-primary px-4 py-2 text-primary-text hover:opacity-80"
-      >
-        Default
-      </button>
-      <button
-        type="button"
-        className="rounded-md bg-gray-100 px-4 py-2 text-secondary text-secondary-text hover:opacity-80"
-      >
-        Secondary
-      </button>
-      <button
-        type="button"
-        className="rounded-md bg-destructive px-4 py-2 text-destructive-text hover:opacity-80"
-      >
-        Destructive
-      </button>
-      <button
-        type="button"
-        className="rounded-md border border-border px-4 py-2 text-primary hover:bg-muted"
-      >
-        Outline
-      </button>
-      <button type="button" className="rounded-md px-4 py-2 hover:bg-muted">
-        Ghost
-      </button>
+      <Button variant="Default">Default</Button>
+      <Button variant="Secondary">Secondary</Button>
+      <Button variant="Destructive">Destructive</Button>
+      <Button variant="Outline">Outline</Button>
+      <Button variant="Ghost">Ghost</Button>
     </main>
   );
 }
 
 // 이렇게 사용할 수 있게 button 컴포넌트 만들기
 
-// <Button type="Default">저장</Button>
-// <Button variant="Default">저장</Button>
-// <Button type={BUTTON.DEFAULT}>저장</Button>
+// <Button type="Default">저장</Button> // type : 버튼의 동작
+// <Button variant="Default">저장</Button> // variant : 버튼의 디자인
+// <Button type={BUTTON.DEFAULT}>저장</Button> // children : 버튼 내부 콘텐츠
