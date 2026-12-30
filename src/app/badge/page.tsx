@@ -1,27 +1,25 @@
-const badgeColor = {
-  alert: "bg-rose-500",
-  progress: "bg-lime-500",
-};
+import { Badge } from "./badge";
 
-type BadgeProps = {
-  color?: keyof typeof badgeColor;
-  children: React.ReactNode;
-};
-
-const Badge = ({ color = "alert", children }: BadgeProps) => {
-  return (
-    <span className={`${badgeColor[color]} rounded-xl px-2 py-1`}>
-      {children}
-    </span>
-  );
-};
-
-// 마감 rose-500, 모집중 lime-500
 export default function BadgePage() {
   return (
-    <div className="flex gap-4 bg-amber-300 p-4">
-      <Badge>마감</Badge>
-      <Badge color="progress">모집중</Badge>
-    </div>
+    <main className="flex h-screen items-center justify-center">
+      <ul className="w-96 divide-y divide-border">
+        <li className="flex items-center justify-between py-3">
+          React 스터디 <Badge>모집 중</Badge>
+        </li>
+        <li className="flex items-center justify-between py-3">
+          CSS 스터디 <Badge variant="destructive">마감 임박</Badge>
+        </li>
+        <li className="flex items-center justify-between py-3">
+          테스트 스터디 <Badge variant="secondary">모집 예정</Badge>
+        </li>
+        <li className="flex items-center justify-between py-3">
+          배포 스터디 <Badge variant="outline">마감</Badge>
+        </li>
+        <li className="flex items-center justify-between py-3">
+          디자인 스터디 <Badge variant="brand">추천</Badge>
+        </li>
+      </ul>
+    </main>
   );
 }

@@ -1,9 +1,9 @@
 import { cn } from "@/lib/cn";
 
 const buttonVariants = {
-  primary: "bg-primary text-on-primary hover:opacity-40",
-  secondary: "bg-secondary text-on-secondary hover:opacity-80",
-  destructive: "bg-destructive text-on-destructive hover:opacity-80",
+  primary: "bg-primary text-primary-text hover:opacity-40",
+  secondary: "bg-secondary text-secondary-text hover:opacity-80",
+  destructive: "bg-destructive text-destructive-text hover:opacity-80",
   outline: "border border-border text-gray-900 hover:bg-muted",
   ghost: "hover:bg-muted",
 };
