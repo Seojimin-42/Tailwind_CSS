@@ -4,6 +4,7 @@ import { useState } from "react";
 import Button from "../components/button";
 import {
   Modal,
+  ModalCloseButton,
   ModalContent,
   ModalFooter,
   ModalTitle,
@@ -24,9 +25,7 @@ export default function ModalPage() {
           </label>
         </ModalContent>
         <ModalFooter>
-          <Button variant="outline" onSubmit={() => setOpen(false)}>
-            취소
-          </Button>
+          <ModalCloseButton>취소</ModalCloseButton>
           <Button onSubmit={() => setOpen(false)}>저장</Button>
         </ModalFooter>
       </Modal>
