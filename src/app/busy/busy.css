@@ -1,6 +1,30 @@
-.by-left {
-  position: relative;
+/* 2번 */
+
+@keyframes by-left-animation {
+  from {
+    left: 0;
+  }
+  to {
+    left: 400px;
+  }
 }
 
+.by-left {
+  position: relative;
+  animation: by-left-animation 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes by-left-animation {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(400px);
+  }
+}
+
+/* 3번 */
 .by-transform {
+  animation: by-left-animation 1.5s ease-in-out infinite alternate;
 }

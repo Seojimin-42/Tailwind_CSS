@@ -1,9 +1,8 @@
-import Link from "next/link";
 import { products } from "@/data/products";
 
 export default function ProductsPage() {
   return (
-    <main className="mx-auto max-w-5xl p-6">
+    <main className="mx-auto w-full max-w-5xl p-6">
       <h1 className="text-2xl font-bold">인기 상품</h1>
       <ul className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {products.map((product) => (
@@ -17,12 +16,7 @@ export default function ProductsPage() {
               className="aspect-square w-full object-cover"
             />
             <div className="p-4">
-              <Link
-                href={`/products/${product.id}`}
-                className="hover:underline"
-              >
-                {product.name}
-              </Link>
+              <p>{product.name}</p>
               <p className="font-bold">{product.price.toLocaleString()}원</p>
             </div>
           </li>

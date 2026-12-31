@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext } from "react";
+import { createContext, useContext, useLayoutEffect, useRef } from "react";
 import Button from "@/app/components/button";
 
 type ModalProps = {
@@ -16,7 +16,7 @@ export function ModalTitle({ children }: { children: React.ReactNode }) {
 }
 
 export function ModalContent({ children }: { children: React.ReactNode }) {
-  return <div className="mt-4 block"></div>;
+  return <div className="mt-4 block">{children}</div>;
 }
 
 export function ModalFooter({ children }: { children: React.ReactNode }) {
@@ -30,19 +30,30 @@ export function ModalCloseButton({ children }: { children: React.ReactNode }) {
 
   return (
     <Button variant="outline" onClick={onClose}>
-      취소
+      {children}
     </Button>
   );
 }
 
 export function Modal({ open, onClose, children }: ModalProps) {
-  if (!open) return null;
+  // if (!open) return null;
+
+  const ref = useRef<HTMLDialogElement>(null);
+
+  useLayoutEffect(() => {
+    if (!open) return;
+
+    const dialogEl = ref.current;
+
+    dialogEl?.showModal();
+    return () => dialogEl?.close();
+  }, [open]);
 
   return (
     <ModalContext value={onClose}>
-      <div className="fixed inset-0 flex items-center justify-center bg-black/50">
+      <dialog className="fixed inset-0 flex items-center justify-center bg-black/50">
         <div className="w-96 rounded-xl bg-white p-6">{children}</div>
-      </div>
+      </dialog>
     </ModalContext>
   );
 }

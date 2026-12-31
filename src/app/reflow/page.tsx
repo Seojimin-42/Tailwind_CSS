@@ -1,18 +1,24 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Button } from "@/components/button";
+import Button from "../components/button";
 
 const numbers = Array.from({ length: 1000 }, (_, index) => index + 1);
 
-// 하나 재고 하나 바꾸기를 되풀이
+// 하나 width 재고 하나 width 바꾸기를 되풀이
 function mixed(items: HTMLElement[]) {
-  // 여기에 작성
+  items.forEach((item) => {
+    const width = item.offsetWidth;
+    item.style.width = `${width - 10}px`;
+  });
 }
 
 // 모두 잰 다음에 모두 바꾸기
 function separated(items: HTMLElement[]) {
-  // 여기에 작성
+  const widths = items.map((item) => item.offsetWidth);
+  items.forEach((item, idx) => {
+    item.style.width = `${widths[idx] - 10}px`;
+  });
 }
 
 export default function ReflowPage() {

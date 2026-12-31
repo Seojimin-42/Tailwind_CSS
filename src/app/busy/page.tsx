@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Button } from "@/components/button";
+import Button from "../components/button";
 import "./busy.css";
 
 function TimerBox() {
@@ -21,6 +21,17 @@ function RafBox() {
   const ref = useRef<HTMLDivElement>(null);
 
   // 여기에 requestAnimationFrame으로 움직이는 코드 작성
+  useEffect(() => {
+    let id = requestAnimationFrame(move);
+
+    function move(now: number) {
+      const x = (now * 0.25) % 400;
+      if (ref.current) ref.current.style.transform = `translateX(${x}px)`;
+      id = requestAnimationFrame(move);
+    }
+
+    return () => cancelAnimationFrame(id);
+  }, []);
 
   return <div ref={ref} className="size-16 rounded-xl bg-green-500" />;
 }
