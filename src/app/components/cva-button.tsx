@@ -1,4 +1,4 @@
-// 코드 가독성과 유지보수?를 위해 사용
+// 코드 가독성과 유지보수를 위해 사용
 
 import { cn } from "@/lib/cn";
 import { cva, type VariantProps } from "class-variance-authority";
